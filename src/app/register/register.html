@@ -1,0 +1,142 @@
+<section class="vh-100 bg-image"
+  style="background-image: url('https://mdbcdn.b-cdn.net/img/Photos/new-templates/search-box/img4.webp');">
+  <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+    <div class="container h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col-12 col-md-9 col-lg-7 col-xl-6">
+          <div class="card" style="border-radius: 15px;">
+            <div class="card-body p-5">
+
+              <h2 class="text-uppercase text-center mb-5">Create an account</h2>
+
+              <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+                
+                <div class="form-outline mb-4">
+                  <input type="text" id="fullName" class="form-control form-control-lg"
+                         formControlName="fullName"
+                         [ngClass]="{'is-invalid': submitted && f['fullName'].errors, 'is-valid': f['fullName'].valid}">
+                  <label class="form-label" for="fullName">Your Name</label>
+                  
+                  @if (submitted && f['fullName'].errors) {
+                    @if (f['fullName'].errors['required']) {
+                      <div class="invalid-feedback d-block">Name is required</div>
+                    }
+                    @if (f['fullName'].errors['minlength']) {
+                      <div class="invalid-feedback d-block">Min length is 5</div>
+                    }
+                  }
+                </div>
+
+             
+                <div class="form-outline mb-4">
+                  <input type="email" id="email" class="form-control form-control-lg"
+                         formControlName="email"
+                         [ngClass]="{'is-invalid': submitted && f['email'].errors, 'is-valid': f['email'].valid}">
+                  <label class="form-label" for="email">Your Email</label>
+                  
+                  @if (submitted && f['email'].errors) {
+                    @if (f['email'].errors['required']) {
+                      <div class="invalid-feedback d-block">Email is required</div>
+                    }
+                    @if (f['email'].errors['email']) {
+                      <div class="invalid-feedback d-block">Invalid Email</div>
+                    }
+                    @if (f['email'].errors['pattern']) {
+                      <div class="invalid-feedback d-block">Wrong Email format</div>
+                    }
+                  }
+                </div>
+
+               
+                <div formArrayName="mobiles">
+                  @for (mobile of mobiles.controls; track $index) {
+                    <div class="form-outline mb-4">
+                      <input type="text" class="form-control form-control-lg"
+                             [formControlName]="$index" placeholder="01XXXXXXXXX"
+                             [ngClass]="{'is-invalid': submitted && mobile.errors, 'is-valid': mobile.valid}">
+                      <label class="form-label">Mobile {{ $index + 1 }}</label>
+
+                      @if ($index > 0) {
+                        <button type="button" class="btn btn-danger btn-sm mt-2" (click)="removeMobile($index)">
+                          Remove
+                        </button>
+                      }
+
+                      @if (submitted && mobile.errors) {
+                        @if (mobile.errors['required']) {
+                          <div class="invalid-feedback d-block">Mobile is required</div>
+                        }
+                        @if (mobile.errors['pattern']) {
+                          <div class="invalid-feedback d-block">Invalid mobile format</div>
+                        }
+                      }
+                    </div>
+                  }
+                  <button type="button" class="btn btn-secondary mb-3" (click)="addMobile()">
+                    Add Another Mobile
+                  </button>
+                </div>
+
+                
+                <div class="form-outline mb-4">
+                  <input type="password" id="password" class="form-control form-control-lg"
+                         formControlName="password"
+                         [ngClass]="{'is-invalid': submitted && f['password'].errors, 'is-valid': f['password'].valid}">
+                  <label class="form-label" for="password">Password</label>
+                  
+                  @if (submitted && f['password'].errors) {
+                    @if (f['password'].errors['required']) {
+                      <div class="invalid-feedback d-block">Password required</div>
+                    }
+                    @if (f['password'].errors['minlength']) {
+                      <div class="invalid-feedback d-block">Min length 6</div>
+                    }
+                  }
+                </div>
+
+               
+                <div class="form-outline mb-4">
+                  <input type="password" id="confirmPassword" class="form-control form-control-lg"
+                         formControlName="confirmPassword"
+                         [ngClass]="{'is-invalid': submitted && (f['confirmPassword'].errors || registerForm.errors?.['mismatch']),
+                                      'is-valid': f['confirmPassword'].valid && !registerForm.errors?.['mismatch']}">
+                  <label class="form-label" for="confirmPassword">Repeat your password</label>
+                  
+                  @if (submitted && (f['confirmPassword'].errors || registerForm.errors?.['mismatch'])) {
+                    @if (f['confirmPassword'].errors?.['required']) {
+                      <div class="invalid-feedback d-block">Confirm Password required</div>
+                    }
+                    @if (registerForm.errors?.['mismatch']) {
+                      <div class="invalid-feedback d-block">Passwords do not match</div>
+                    }
+                  }
+                </div>
+
+                <div class="d-flex justify-content-center">
+                  <button type="submit" class="btn btn-success btn-lg me-2">Register</button>
+                  <button type="button" class="btn btn-warning btn-lg" (click)="resetForm()">Reset</button>
+                </div>
+
+                <p class="text-center text-muted mt-5 mb-0">
+                  Have already an account?
+                  <a routerLink="../login" class="fw-bold text-body"><u>Login here</u></a>
+                </p>
+              </form>
+
+              @if (registeredData) {
+                <div class="card mt-4">
+                  <div class="card-body">
+                    <h5 class="card-title">Registered Data</h5>
+                    <pre>{{ registeredData | json }}</pre>
+                  </div>
+                </div>
+              }
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

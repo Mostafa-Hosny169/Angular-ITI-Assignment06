@@ -1,0 +1,27 @@
+
+<div class="card"  style="width: 20rem;">
+    <img class="card-img-top product-img  " src={{product.image}} alt="Card image cap">
+    <div class="card-body">
+        <h5 class="card-title">{{product.title }}</h5>
+        <p class="card-text"> price : {{product.price | currency  }} </p>
+        <!-- @switch (product.quantity) {
+            @case (0) {
+                <p class="text-danger">Out of stock</p>
+            }
+            @case (1) {
+                <p class="text-warning">Last one item!</p>
+            }
+            @case (2) {
+                <p class="text-warning">Last two items!</p>
+            }
+            @default {
+                <p class="text-success">In stock</p>
+            }
+        } -->
+        <div class="p-2">
+            <button class="btn btn-primary m-2" [routerLink]="['/product', product.id]" > Show Details </button>
+            <button class="btn btn-primary m-2" (click) = "AddToCart()" > Add To Cart </button>
+        </div>
+    </div>
+</div>
+

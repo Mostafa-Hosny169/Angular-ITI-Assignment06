@@ -1,0 +1,7 @@
+.product-img {
+  height: 200px;        /* same height for all */
+  width: 100%;          /* fit the card */
+  object-fit: contain;  /* show full image */
+  background-color: #f8f9fa; /* optional: gray background for empty space */
+  padding: 10px; 
+}

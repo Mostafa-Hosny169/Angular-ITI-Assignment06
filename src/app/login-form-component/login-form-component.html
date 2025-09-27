@@ -1,0 +1,82 @@
+<section class="vh-100 gradient-custom">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="card bg-dark text-white" style="border-radius: 1rem;">
+          <div class="card-body p-5 text-center">
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <div class="mb-md-5 mt-md-4 pb-5">
+
+                <h2 class="fw-bold mb-2 text-uppercase">Login</h2>
+                <p class="text-white-50 mb-5">Please enter your login and password!</p>
+
+                
+                <div class="form-outline form-white mb-4">
+                  <input type="email" formControlName="email" class="form-control form-control-lg"
+                         [ngClass]="{'is-invalid': f['email'].invalid && f['email'].touched,
+                                     'is-valid': f['email'].valid}" />
+                  <label class="form-label">Email</label>
+                  
+                  @if (f['email'].errors && f['email'].touched) {
+                    <div class="invalid-feedback">
+                      @if (f['email'].errors['required']) {
+                        <div>Email is required.</div>
+                      }
+                      @if (f['email'].errors['email']) {
+                        <div>Invalid email format.</div>
+                      }
+                    </div>
+                  }
+                </div>
+
+                
+                <div class="form-outline form-white mb-4">
+                  <input type="password" formControlName="password" class="form-control form-control-lg"
+                         [ngClass]="{'is-invalid': f['password'].invalid && f['password'].touched,
+                                     'is-valid': f['password'].valid}" />
+                  <label class="form-label">Password</label>
+                  
+                  @if (f['password'].errors && f['password'].touched) {
+                    <div class="invalid-feedback">
+                      @if (f['password'].errors['required']) {
+                        <div>Password is required.</div>
+                      }
+                      @if (f['password'].errors['minlength']) {
+                        <div>Minimum 6 characters required.</div>
+                      }
+                    </div>
+                  }
+                </div>
+
+               
+                <div class="d-flex justify-content-center gap-2">
+                  <button class="btn btn-outline-light btn-lg px-5" type="submit">Login</button>
+                  <button class="btn btn-warning btn-lg px-5" type="button" (click)="resetForm()">Reset</button>
+                </div>
+
+              </div>
+            </form>
+
+           
+            @if (loginData) {
+              <div class="card bg-light text-dark mt-4">
+                <div class="card-body">
+                  <h5 class="card-title">Login Data</h5>
+                  <pre>{{ loginData | json }}</pre>
+                </div>
+              </div>
+            }
+
+            <div>
+              <p class="mb-0">Don't have an account?
+                <a routerLink="../registration" class="text-white-50 fw-bold">Sign Up</a>
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<div class="row">
+
+  <div class="col m-3">
+    <form class="d-flex mb-3" role="search">
+      <input class="form-control me-2"
+             type="search"
+             placeholder="Search"
+             aria-label="Search"
+             (input)="SearchProducts($event)" />
+    </form>
+  </div>
+
+
+
+  <!-- Right side: Products -->
+  <div class=" col-12 col-md-9">
+    <div class="row">
+      @for(pduct of filteredProducts; track pduct.id) {
+        <div class="col-12 col-md-4 mb-3">
+          <app-porduct-card [product]="pduct"></app-porduct-card>
+        </div>
+      }
+    </div>
+  </div>
+</div>
